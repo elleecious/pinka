@@ -225,7 +225,7 @@ export function HomeClient() {
               <div className="relative order-1 h-[60vh] min-h-[380px] overflow-hidden rounded-[2rem] shadow-soft lg:order-2 lg:h-[640px]">
                 <RestaurantMap restaurants={filtered} selectedId={selectedId} onSelect={setSelectedId} fitToResults className="h-full w-full" />
                 {selected && (
-                  <div className="absolute right-4 top-4 z-10 hidden w-[360px] max-h-[calc(100%-2rem)] overflow-y-auto rounded-3xl shadow-soft md:block">
+                  <div className="absolute right-4 top-4 z-20 hidden w-[360px] max-h-[calc(100%-2rem)] overflow-y-auto rounded-3xl shadow-soft md:block">
                     <RestaurantDetails restaurant={selected} onClose={() => setSelectedId(null)} onMessage={setMessageFor} />
                   </div>
                 )}

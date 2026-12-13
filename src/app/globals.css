@@ -14,7 +14,7 @@
 }
 
 /* ---- Leaflet map: pink look ---- */
-.pinka-map { background: #ffe9f2; font-family: inherit; }
+.pinka-map { background: #ffe9f2; font-family: inherit; isolation: isolate; }
 .pinka-map .pinka-tiles {
   /* grayscale → warm → rotate to pink; keeps roads and labels readable */
   filter: grayscale(1) brightness(0.75) sepia(1) hue-rotate(-65deg) saturate(0.8) brightness(1.1);

@@ -10,7 +10,7 @@ const btn =
 export function MapControls({ map }: { map: LeafletMap | null }) {
   if (!map) return null;
   return (
-    <div className="absolute bottom-6 right-4 z-[500] flex flex-col gap-2">
+    <div className="absolute bottom-6 right-4 z-10 flex flex-col gap-2">
       <div className="overflow-hidden rounded-2xl border border-pinka-rose/30 shadow-card">
         <button className={btn} aria-label="Zoom in" onClick={() => map.zoomIn()}>
           <Plus className="h-4 w-4" />

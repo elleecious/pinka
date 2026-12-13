@@ -5,8 +5,7 @@ import { Loader2, MessageCircleHeart } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/input";
-import { SENDER_NAME } from "@/lib/config";
+import { Input, Textarea } from "@/components/ui/input";
 import { buildWhatsAppMessage, buildWhatsAppUrl, sanitizeNumber } from "@/lib/whatsapp";
 import type { Restaurant } from "@/types/restaurant";
 
@@ -16,15 +15,16 @@ interface Props {
 }
 
 export function MessageModal({ restaurant, onOpenChange }: Props) {
+  const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
-  const [error, setError] = useState<string | null>(null);
+  const [errors, setErrors] = useState<{ name?: string; message?: string }>({});
   const [sending, setSending] = useState(false);
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
 
   useEffect(() => {
     if (restaurant) {
-      setError(null);
+      setErrors({});
       setFallbackUrl(null);
     }
   }, [restaurant]);
@@ -32,11 +32,11 @@ export function MessageModal({ restaurant, onOpenChange }: Props) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!restaurant || sending) return;
-    if (message.trim().length < 3) {
-      setError("Write me a little message first 💗");
-      return;
-    }
-    setError(null);
+    const next: typeof errors = {};
+    if (name.trim().length < 2) next.name = "Please enter your name.";
+    if (message.trim().length < 3) next.message = "Write me a little message first 💗";
+    setErrors(next);
+    if (Object.keys(next).length) return;
 
     setSending(true);
     try {
@@ -44,7 +44,7 @@ export function MessageModal({ restaurant, onOpenChange }: Props) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: SENDER_NAME,
+          name,
           message,
           website,
           restaurantName: restaurant.name,
@@ -70,7 +70,7 @@ export function MessageModal({ restaurant, onOpenChange }: Props) {
 
     // Automatic delivery wasn't possible: let her send it through WhatsApp herself.
     const number = sanitizeNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER);
-    if (number) setFallbackUrl(buildWhatsAppUrl(number, buildWhatsAppMessage(restaurant, SENDER_NAME, message)));
+    if (number) setFallbackUrl(buildWhatsAppUrl(number, buildWhatsAppMessage(restaurant, name, message)));
     else toast.error("Oops, that didn't go through. Please try again in a moment.");
   }
 
@@ -89,9 +89,14 @@ export function MessageModal({ restaurant, onOpenChange }: Props) {
 
         <form onSubmit={submit} className="space-y-4" noValidate>
           <div>
+            <label htmlFor="pinka-name" className="mb-1.5 block text-sm font-medium text-pinka-charcoal">Your name</label>
+            <Input id="pinka-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Juan Dela Cruz" aria-invalid={!!errors.name} autoComplete="name" maxLength={80} />
+            {errors.name && <p className="mt-1 text-xs text-pinka-deep">{errors.name}</p>}
+          </div>
+          <div>
             <label htmlFor="pinka-msg" className="mb-1.5 block text-sm font-medium text-pinka-charcoal">Your message</label>
-            <Textarea id="pinka-msg" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Can we eat here tonight? 🌸" aria-invalid={!!error} maxLength={1000} />
-            {error && <p className="mt-1 text-xs text-pinka-deep">{error}</p>}
+            <Textarea id="pinka-msg" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Can we eat here tonight? 🌸" aria-invalid={!!errors.message} maxLength={1000} />
+            {errors.message && <p className="mt-1 text-xs text-pinka-deep">{errors.message}</p>}
           </div>
           {/* Honeypot: hidden from people, filled by bots */}
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden value={website} onChange={(e) => setWebsite(e.target.value)} className="absolute -left-[9999px] h-0 w-0 opacity-0" />

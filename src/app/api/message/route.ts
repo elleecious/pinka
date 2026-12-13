@@ -67,6 +67,7 @@ export async function POST(req: NextRequest) {
     `🗺️ Google Maps: ${mapsUrl}`,
     "",
     `From: Your girlfriend`,
+    `Name: ${name}`,
     "",
     "Her message:",
     message,

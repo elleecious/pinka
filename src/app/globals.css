@@ -12,3 +12,18 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 }
+
+/* ---- Leaflet map: pink look ---- */
+.pinka-map { background: #ffe9f2; font-family: inherit; }
+.pinka-map .pinka-tiles {
+  /* grayscale → warm → rotate to pink; keeps roads and labels readable */
+  filter: grayscale(1) brightness(0.75) sepia(1) hue-rotate(-65deg) saturate(0.8) brightness(1.1);
+}
+.pinka-map .pinka-marker { background: transparent; border: 0; }
+.pinka-map .leaflet-control-attribution {
+  background: rgba(255, 247, 250, 0.9);
+  color: #8a8490;
+  font-size: 10px;
+  border-top-left-radius: 8px;
+}
+.pinka-map .leaflet-control-attribution a { color: #ad285f; }

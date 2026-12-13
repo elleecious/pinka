@@ -54,6 +54,7 @@ export async function POST(req: NextRequest) {
   const restaurant = clean(body.restaurantName, 150);
   const address = clean(body.address, 250);
   const mapsUrl = clean(body.mapsUrl, 400);
+  const place = restaurant.replace(/[\r\n]/g, " ");
   if (name.length < 2 || message.length < 3 || !restaurant) {
     return NextResponse.json({ error: "invalid", message: "Please fill in your name and message." }, { status: 400 });
   }
@@ -67,15 +68,16 @@ export async function POST(req: NextRequest) {
     `🗺️ Google Maps: ${mapsUrl}`,
     "",
     `From: Your girlfriend`,
-    `Name: ${name}`,
     "",
     "Her message:",
     message,
+    "",
+    `Sender Name: ${name}`
   ].join("\n");
 
   // WhatsApp first; if it isn't set up or fails, fall back to email.
   if (await sendWhatsApp(text)) return NextResponse.json({ ok: true, via: "whatsapp" });
-  if (await sendEmail(`💗 ${first_name} is craving ${restaurant.replace(/[\r\n]/g, " ")}`, text)) return NextResponse.json({ ok: true, via: "email" });
+  if (await sendEmail(`💗 Your girlfriend is craving ${place}, take her there or order online via Grab or FoodPanda? 🍽️`, text)) return NextResponse.json({ ok: true, via: "email" });
 
   return NextResponse.json({ error: "undelivered", message: "We couldn't send it automatically." }, { status: 503 });
 }

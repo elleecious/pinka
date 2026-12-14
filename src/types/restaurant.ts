@@ -2,11 +2,18 @@ export type OpenStatus = "open" | "closed" | "temporarily_closed" | "unknown";
 
 export type CategoryId =
   | "filipino"
+  | "chinese"
+  | "korean"
+  | "japanese"
   | "fast_food"
   | "burgers"
   | "pizza"
   | "chicken"
+  | "lechon"
+  | "barbecue"
   | "seafood"
+  | "noodles"
+  | "silog"
   | "milk_tea"
   | "coffee"
   | "desserts"

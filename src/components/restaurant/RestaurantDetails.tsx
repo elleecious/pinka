@@ -84,7 +84,7 @@ export function RestaurantDetails({ restaurant: r, onClose, onMessage, className
                 ))}
               </span>
             ) : (
-              <span className="text-pinka-gray">Opening hours aren't listed for this place.</span>
+              <span className="text-pinka-gray">Hours aren't listed here yet. Tap Google Maps below to check.</span>
             )}
           </li>
         </ul>

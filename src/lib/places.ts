@@ -2,6 +2,8 @@ import "server-only";
 import OpeningHours from "opening_hours";
 import { classify, getCategory } from "./categories";
 import type { CategoryId, OpenStatus, PlacesResponse, Restaurant } from "@/types/restaurant";
+import { HOURS_OVERRIDES } from "@/data/hours-overrides";
+import { CATEGORY_OVERRIDES, MANUAL_PLACES } from "@/data/manual-places";
 
 /**
  * Restaurant discovery from OpenStreetMap via the free Overpass API (no API key).
@@ -73,12 +75,25 @@ function manilaNow(): Date {
   return new Date(g("year"), g("month") - 1, g("day"), g("hour"), g("minute"));
 }
 
-function toStatus(tags: Record<string, string>): OpenStatus {
-  if (tags["disused:amenity"] || tags["opening_hours"] === "off") return "closed";
-  const raw = tags["opening_hours"];
-  if (!raw) return "unknown";
+// function toStatus(tags: Record<string, string>): OpenStatus {
+//   if (tags["disused:amenity"] || tags["opening_hours"] === "off") return "closed";
+//   const raw = tags["opening_hours"];
+//   if (!raw) return "unknown";
+//   try {
+//     const oh = new OpeningHours(raw);
+//     const now = manilaNow();
+//     if (oh.getUnknown(now)) return "unknown";
+//     return oh.getState(now) ? "open" : "closed";
+//   } catch {
+//     return "unknown"; // unparseable hours are never treated as open
+//   }
+// }
+
+function toStatus(tags: Record<string, string>, hours?: string): OpenStatus {
+  if (tags["disused:amenity"] || hours === "off") return "closed";
+  if (!hours) return "unknown";
   try {
-    const oh = new OpeningHours(raw);
+    const oh = new OpeningHours(hours);
     const now = manilaNow();
     if (oh.getUnknown(now)) return "unknown";
     return oh.getState(now) ? "open" : "closed";
@@ -106,6 +121,7 @@ function typesFor(t: Record<string, string>): string[] {
 }
 
 function normalize(el: any): Restaurant | null {
+  
   const t: Record<string, string> = el.tags ?? {};
   const name = t.name || t["name:en"];
   const lat = el.lat ?? el.center?.lat;
@@ -114,8 +130,9 @@ function normalize(el: any): Restaurant | null {
   if (t["disused:amenity"] || t["abandoned:amenity"]) return null;
 
   const cuisine = (t.cuisine ?? "").replace(/[;_]/g, " ");
-  const category = classify(`${name} ${cuisine}`, typesFor(t));
+  const category = CATEGORY_OVERRIDES[name.trim().toLowerCase()] ?? classify(`${name} ${cuisine}`, typesFor(t));
   const { address, barangay } = buildAddress(t);
+  const hours = t.opening_hours || HOURS_OVERRIDES[name.trim().toLowerCase()];
   return {
     id: `${el.type}/${el.id}`, // OpenStreetMap element id
     name,
@@ -125,8 +142,8 @@ function normalize(el: any): Restaurant | null {
     lng,
     category,
     categoryLabel: getCategory(category).label,
-    status: toStatus(t),
-    hours: t.opening_hours ? [t.opening_hours] : undefined,
+    status: toStatus(t, hours),
+    hours: hours ? [hours] : undefined,
     photos: [],
     mapsUrl: `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`,
   };
@@ -149,6 +166,31 @@ export async function discoverRestaurants(category?: CategoryId | null): Promise
     if (category && category !== "others" && r.category !== category) continue;
     byId.set(r.id, r);
   }
+
+  // Places missing from OpenStreetMap that the owner added by hand (skipped if OSM now has the same name).
+  const osmNames = new Set([...byId.values()].map((r) => r.name.trim().toLowerCase()));
+  for (const m of MANUAL_PLACES) {
+    const key = m.name.trim().toLowerCase();
+    if (osmNames.has(key)) continue;
+    if (category && category !== "others" && m.category !== category) continue;
+    const id = `manual/${key.replace(/[^a-z0-9]+/g, "-")}`;
+    byId.set(id, {
+      id,
+      name: m.name,
+      address: [m.address, m.barangay ? `Brgy. ${m.barangay}` : "", "Dapitan City", "Zamboanga del Norte"].filter(Boolean).join(", "),
+      barangay: m.barangay,
+      lat: m.lat,
+      lng: m.lng,
+      category: m.category,
+      categoryLabel: getCategory(m.category).label,
+      status: toStatus({}, m.hours),
+      hours: m.hours ? [m.hours] : undefined,
+      photos: [],
+      // Search by name so Google shows the real listing (hours, photos, reviews)
+      mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${m.name} Dapitan City`)}`,
+    });
+  }
+
   // Open places first, then A–Z.
   const rank = (s: OpenStatus) => (s === "open" ? 0 : s === "unknown" ? 2 : 1);
   const restaurants = [...byId.values()].sort((a, b) => rank(a.status) - rank(b.status) || a.name.localeCompare(b.name));

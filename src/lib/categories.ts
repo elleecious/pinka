@@ -29,7 +29,7 @@ export const CATEGORIES: CategoryDef[] = [
   { id: "milk_tea", label: "Milk Tea", emoji: "🧋", keywords: ["milk tea", "milktea", "boba", "bubble tea", "tea house", "tea shop"], types: [], query: "milk tea shop Dapitan City" },
   { id: "coffee", label: "Coffee", emoji: "☕", keywords: ["coffee", "cafe", "café", "espresso", "kape"], types: ["cafe", "coffee_shop"], query: "coffee shop cafe Dapitan City" },
   { id: "desserts", label: "Desserts", emoji: "🍰", keywords: ["dessert", "bakery", "bakeshop", "cake", "ice cream", "halo-halo", "halo halo", "pastry", "donut"], types: ["bakery", "dessert_shop", "ice_cream_shop", "dessert_restaurant"], query: "desserts bakery ice cream Dapitan City" },
-  { id: "snacks", label: "Snacks", emoji: "🥪", keywords: ["snack", "sandwich", "meryenda", "merienda", "siomai", "fries"], types: ["sandwich_shop", "snack_bar"], query: "snacks merienda Dapitan City" },
+  { id: "snacks", label: "Snacks", emoji: "🥪", keywords: ["snack", "sandwich", "meryenda", "merienda", "siomai", "fries","potatoe","chicken"], types: ["sandwich_shop", "snack_bar"], query: "snacks merienda Dapitan City" },
   { id: "street_food", label: "Street Food", emoji: "🍢", keywords: ["street food", "streetfood", "kwek", "kwek-kwek", "balut", "fishball", "kikiam", "tempura", "tusok"], types: [], query: "street food Dapitan City" },
   { id: "others", label: "Others", emoji: "🍽️", keywords: [], types: [] },
 ];

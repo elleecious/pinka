@@ -5,6 +5,7 @@ export type CategoryId =
   | "chinese"
   | "korean"
   | "japanese"
+  | "asian"
   | "fast_food"
   | "burgers"
   | "pizza"

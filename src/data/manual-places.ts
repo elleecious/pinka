@@ -167,6 +167,42 @@ export const MANUAL_PLACES: ManualPlace[] = [
     barangay: "Bagting",
     hours: "Mo-Su 12:00-19:00",
   },
+  {
+    name: "CheCha Milk Tea",
+    lat: 8.5795151,
+    lng: 123.4209148,
+    category: "milk_tea",
+    address: "Barcelona - San Nicolas - Aseniero Barangay Rd",
+    barangay: "Barcelona",
+    hours: "Su-Th 09:00-20:30; Sa off;",
+  },
+  {
+    name: "CAON Cafe & Bistro",
+    lat: 8.6155224,
+    lng: 123.417184,
+    category: "asian",
+    address: "Dipolog - Orquieta National Highway",
+    barangay: "Sulangon",
+    hours: "Mo-Su 09:00-21:00",
+  },
+  {
+    name: "Igop's Cafe",
+    lat: 8.7142436,
+    lng: 123.3804519,
+    category: "coffee",
+    address: "National Highway",
+    barangay: "Canlucani",
+    hours: "Mo-Su 16:00-23:30",
+  },
+  {
+    name: "Taguilon Bay Suites & Restaurant",
+    lat: 8.7074941,
+    lng: 123.4025821,
+    category: "filipino",
+    address: "National Highway",
+    barangay: "Taguilon",
+    hours: "Mo-Su 10:00-21:00",
+  },
 ];
 
 /**

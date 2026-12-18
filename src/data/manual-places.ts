@@ -203,6 +203,23 @@ export const MANUAL_PLACES: ManualPlace[] = [
     barangay: "Taguilon",
     hours: "Mo-Su 10:00-21:00",
   },
+  {
+    name: "K2M Kryzcel Kitchenette",
+    lat: 8.6308502,
+    lng: 123.408895,
+    category: "filipino",
+    address: "Dipolog - Orquieta National Highway",
+    barangay: "Polo",
+    hours: "Mo-Sa 06:00-19:00; Su off",
+  },
+  {
+    name: "HAPITANAN II",
+    lat: 8.631603,
+    lng: 123.4102282,
+    category: "filipino",
+    address: "Junction Polo-Dapitan Park National Rd",
+    barangay: "Polo",
+  },
 ];
 
 /**

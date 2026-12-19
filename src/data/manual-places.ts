@@ -220,6 +220,33 @@ export const MANUAL_PLACES: ManualPlace[] = [
     address: "Junction Polo-Dapitan Park National Rd",
     barangay: "Polo",
   },
+  {
+    name: "Jolibee Dapitan City",
+    lat: 8.6302298,
+    lng: 123.4095945,
+    category: "fast_food",
+    address: "1430 Dipolog - Oroquieta National Rd",
+    barangay: "Polo",
+    hours: "Mo-Su Open 24 hours",
+  },
+  {
+    name: "Minute Burger - Polo, Dapitan",
+    lat: 8.6314242,
+    lng: 123.4094033,
+    category: "burgers",
+    address: "Junction Polo-Dapitan Park National Rd",
+    barangay: "Polo",
+    hours: "Mo-Su 07:00-23:30",
+  },
+  {
+    name: "Minute Burger Dapitan City",
+    lat: 8.6604775,
+    lng: 123.4239771,
+    category: "burgers",
+    address: "Jose Rizal Ave",
+    barangay: "Bagting",
+    hours: "Mo-Su Open 24 hours",
+  },
 ];
 
 /**
